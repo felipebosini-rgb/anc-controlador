@@ -142,6 +142,22 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 | 01/01/2027 | Banco único na nuvem, isolado por cliente | Menor custo de manutenção com muitos clientes |
 | 01/01/2027 | Equipe e regras de trabalho pela skill fable-coding | Definição de Felipe |
 | 01/01/2027 | Repositório felipebosini-rgb/anc-controlador, público | Escolha de Felipe, ciente de que código público pode ser lido e copiado |
+| 01/01/2027 | Custos de fabricação por aplicação aprovados por Felipe | Na indústria, o desempenho orienta o dimensionamento. Nas demais aplicações, os tetos orientam a escolha dos componentes. |
+
+**Custos de fabricação por equipamento**
+
+| Aplicação | Custo ideal | Teto aprovado |
+| --- | ---: | ---: |
+| Bancada experimental | R$ 1.000 | R$ 1.500 |
+| Sala industrial | Conforme dimensionamento | Sem teto fixo |
+| Automotivo com áudio original | R$ 500 | R$ 800 |
+| Automotivo com alto-falantes dedicados | R$ 900 | R$ 1.500 |
+| Residencial localizado | R$ 500 | R$ 800 |
+| Residencial para ambiente completo | R$ 1.200 | R$ 2.000 |
+
+O custo ideal é a meta de projeto. O teto é o limite de fabricação por unidade. A viabilidade de cada configuração ainda depende de cotação e ensaio.
+
+Na sala industrial, dimensionar os canais, o processamento e a amplificação para atender aos critérios de segurança e desempenho. Nos tons selecionados, exigir redução média de pelo menos 10 dB e piora máxima de 3 dB em qualquer ponto medido. Entre configurações que atendam aos critérios, buscar o menor custo sem comprometer a confiabilidade.
 
 ## Negativas
 
@@ -262,7 +278,6 @@ Nada abaixo foi decidido, e nenhum agente deve preencher por conta própria.
 
 | Questão | Quem decide | Quando precisa estar fechada |
 | --- | --- | --- |
-| Teto de custo do equipamento por instalação | Felipe | Antes da compra de alto-falantes e amplificação |
 | Licença do código, já que o repositório é público | Felipe | Fatia 0 |
 | Orçamento de atraso total e variação máxima | Felipe, com a medição da fatia 2 | Fim da fatia 2 |
 | Permanência no ESP32-S3 ou migração para processador de áudio dedicado | Felipe, com a medição da fatia 2 | Fim da fatia 2 |
