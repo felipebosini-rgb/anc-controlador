@@ -142,6 +142,7 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 | 01/01/2027 | Banco único na nuvem, isolado por cliente | Menor custo de manutenção com muitos clientes |
 | 01/01/2027 | Equipe e regras de trabalho pela skill fable-coding | Definição de Felipe |
 | 01/01/2027 | Repositório felipebosini-rgb/anc-controlador, público | Escolha de Felipe, ciente de que código público pode ser lido e copiado |
+| 01/01/2027 | Código aberto sob a [Apache License 2.0](../LICENSE) | Licença escolhida por Felipe para o código do projeto. |
 | 01/01/2027 | Custos de fabricação por aplicação aprovados por Felipe | Na indústria, o desempenho orienta o dimensionamento. Nas demais aplicações, os tetos orientam a escolha dos componentes. |
 
 **Custos de fabricação por equipamento**
@@ -278,7 +279,6 @@ Nada abaixo foi decidido, e nenhum agente deve preencher por conta própria.
 
 | Questão | Quem decide | Quando precisa estar fechada |
 | --- | --- | --- |
-| Licença do código, já que o repositório é público | Felipe | Fatia 0 |
 | Orçamento de atraso total e variação máxima | Felipe, com a medição da fatia 2 | Fim da fatia 2 |
 | Permanência no ESP32-S3 ou migração para processador de áudio dedicado | Felipe, com a medição da fatia 2 | Fim da fatia 2 |
 | Meta de redução na residência | Felipe | Plano da fatia 7 |
