@@ -85,7 +85,7 @@ def test_pipeline_rejects(tmp_path, name, data, message):
     env["ANC_TEST_INDEX"] = "4"  # Exercise ASan with a runtime input after static checks.
     for key in ("GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"):
         env.pop(key, None)
-    for item in ("tools", "tests/native", ".clang-format", "pyproject.toml"):
+    for item in ("tools", "components", "tests/native", ".clang-format", "pyproject.toml"):
         src = ROOT / item
         if src.is_dir():
             shutil.copytree(src, tmp_path / item, ignore=shutil.ignore_patterns("__pycache__"))

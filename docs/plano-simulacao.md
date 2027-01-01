@@ -1,6 +1,6 @@
 # Plano do laboratório virtual
 
-Leitura obrigatória das [premissas](premissas.md). As etapas abaixo são propostas para acompanhar a bancada. A fatia 0 entrega somente o plano e as ferramentas de verificação.
+Leitura obrigatória das [premissas](premissas.md). As etapas acompanham a bancada. A fatia 0 entregou o plano e as ferramentas de verificação. A [demonstração da fatia 1](medicao-simulada.md) executa A1 e A2 no computador.
 
 ## Cenário reproduzível proposto
 

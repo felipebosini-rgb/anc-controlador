@@ -13,6 +13,12 @@ A fonte de referência é a seção [Arquitetura e decisões](premissas.md#arqui
 - **Calibração industrial.** Mapear fontes e receptores, relacionar vibrações ao som medido e justificar a permanência de acelerômetros por ensaios comparativos. O objetivo é controlar o ruído nos pontos de escuta.
 - **Firmware em C11.** Manter a integração com ESP-IDF e ESP-DSP. Rejeitar arquivos de implementação C++ no firmware e nos componentes próprios. Revisar conversões numéricas e verificar erros de memória e de aritmética nos testes do computador. O simulador continua em Python.
 
+## Fatia 1 no computador
+
+- **Sinais e indicadores.** A1 e A2 conferem espectro, RMS e fase em sinais sintéticos reproduzíveis. O NumPy (BSD-3-Clause) fornece as operações numéricas.
+- **Captura e registro.** Quatro canais PCM24 a 48 kHz são lidos em C11 no computador. A sequência dos blocos permite contar perdas no início, no meio e no fim. Para preservar o intervalo entre quadros, o espectro usa o maior trecho contínuo.
+- **Identificação do ensaio.** O CSV de indicadores registra origem simulada, hora UTC ISO 8601 com Z e fuso IANA. A validação física continua pendente. Consulte a [demonstração reprodutível](medicao-simulada.md).
+
 ## Próximas decisões
 
 Consultar a [lista em aberto](premissas.md#em-aberto). Apresentar as dúvidas em cards de decisão.

@@ -221,6 +221,13 @@ A frente de [simulação](plano-simulacao.md) acompanha as fatias 1 a 4. Cada et
 
 As fatias 1 a 3 formam a primeira versão. A decisão de migrar do ESP32-S3 para um processador de áudio dedicado é tomada com os números da fatia 2.
 
+### Parte da fatia 1 autorizada no computador
+
+A fatia 1 inclui a geração reproduzível de sinais sintéticos e a conferência de espectro, RMS e fase contra referências analíticas (A1 e A2). A leitura em C11 no computador usa quatro canais de 24 bits a 48 kHz e conta lacunas injetadas na sequência dos blocos. O ensaio exporta somente indicadores em CSV com a origem simulada, o horário UTC com sufixo Z e o fuso IANA. Isso permite verificar cálculos, contagem e formato antes do ensaio físico e preserva a regra de manter o áudio bruto fora do registro.
+
+Na [demonstração](medicao-simulada.md), os índices de bloco preservam a posição na sequência. A análise usa um trecho contínuo para manter a relação temporal entre as amostras. O NumPy, sob BSD-3-Clause, fornece o gerador com semente, a FFT e o ajuste de fase. A captura permanece em C11. O teste no equipamento, a gravação no cartão e o espectro local seguem pendentes.
+
+
 ## Calibração industrial com várias máquinas
 
 1. No mapa virtual, identificar cada máquina, inclusive as externas à sala, e marcar sua posição em relação às paredes, aberturas e pontos de entrada do ruído. Usar a mesma origem e coordenadas em metros para microfones, acelerômetros, alto-falantes e pontos de verificação.

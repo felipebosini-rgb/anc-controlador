@@ -15,7 +15,11 @@ clang-format --dry-run --Werror "${native[@]}"
 flags=(-Wall -Wextra -Werror -I"$UNITY_DIR" -Icomponents -Ifirmware)
 strict=(-std=c11 -pedantic-errors -Wconversion -Wshadow -Wdouble-promotion -Wstrict-prototypes)
 san=(-g -O1 -fno-omit-frame-pointer -fno-sanitize-recover=all -no-pie)
+components=()
 for file in "${native[@]}"; do
+    if [[ "$file" == components/*.c ]]; then
+        components+=("$file")
+    fi
     case "$file" in
         firmware/*.cpp|firmware/*.cc|firmware/*.cxx|components/*.cpp|components/*.cc|components/*.cxx)
             echo "Firmware próprio exige C11: $file" >&2
@@ -30,7 +34,7 @@ for sanitizer in address undefined; do
     gcc -std=c11 "${san[@]}" -fsanitize="$sanitizer" -c "$UNITY_DIR/unity.c" -o build/unity.o
     for file in tests/native/test_*.c; do
         gcc "${strict[@]}" "${flags[@]}" "${san[@]}" -fsanitize="$sanitizer" \
-            "$file" build/unity.o -o build/test_native
+            "$file" "${components[@]}" build/unity.o -o build/test_native
         ./build/test_native
     done
 done
