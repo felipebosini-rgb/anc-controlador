@@ -22,3 +22,9 @@ Sala retangular de 8 × 5 × 3 m, amostragem de 48 kHz e tons de 60, 80, 100, 12
 Calcular ΔL como nível desligado menos nível ligado, na mesma banda e posição. Com amplitudes iguais, um desvio residual de fase de 18° corresponde a 0,25 ms em 200 Hz. Esse valor não fixa o atraso total permitido ao equipamento. A fatia 2 deve medir o atraso e sua variação.
 
 Na sala industrial, verificar as duas condições nos tons selecionados. A redução média deve atingir pelo menos 10 dB e a piora em cada ponto deve ser de no máximo 3 dB. Uma sala simulada que atenda a essas metas ainda precisa de validação física. Em baixas frequências, comparar as previsões com as ressonâncias e respostas medidas na sala real.
+
+## Ensaio virtual com múltiplas fontes
+
+Representar máquinas, sensores e ouvintes no mesmo mapa. Simular duas máquinas com tons distintos, depois ambas a 120 Hz e por fim uma delas com mudança de rotação. Comparar vibração e som sincronizados. Quando as referências forem indistinguíveis, o relatório deve indicar atribuição indeterminada.
+
+Comparar os mesmos pontos com e sem cada referência de vibração. Usar a simulação para selecionar configurações candidatas. A decisão de manter um acelerômetro na instalação exige confirmação em campo.

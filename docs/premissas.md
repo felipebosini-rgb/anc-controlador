@@ -78,7 +78,7 @@ O dado central é o ensaio: uma medição com identificação completa, que nunc
 | Identificação | Data e hora, cliente, equipamento, perfil, versão do firmware, calibração, posição de cada sensor, canal, ANC ligado ou desligado |
 | Acústica | Frequência em Hz, espectro por canal, nível RMS e pico, fase relativa, coerência, residual e atenuação por banda, com a marca de medido ou estimado |
 | Controlador | Latência total, variação do atraso, carga de CPU, memória, saturação, falhas, ganho, tempo de convergência, amostras perdidas |
-| Sala industrial | RPM por eixo, número de pás, carga, frequência do inversor, posição dos receptores |
+| Sala industrial | RPM por eixo, número de pás, carga, frequência do inversor, identificação e posição das máquinas, dos sensores, dos emissores e dos receptores no mapa virtual |
 | Carro | RPM, velocidade, marcha, piso, ocupação, janelas, climatização, volume musical, aceleração por eixo em m/s² |
 | Residência | Dimensões, materiais, móveis, aberturas, origem do ruído, posições de escuta, resposta impulsiva, reverberação por faixa |
 
@@ -87,7 +87,7 @@ O dado central é o ensaio: uma medição com identificação completa, que nunc
 - Nível sonoro: dBFS e diferenças em dB enquanto o canal não estiver calibrado; dB SPL só depois da calibração.
 - Redução: ΔL = L desligado − L ligado, por banda e posição. De 78 para 63 dB, a redução é 15 dB. Valor negativo indica aumento.
 - Frequência em Hz, rotação em rpm, atraso em milissegundos, aceleração em m/s².
-- Fuso e formato de data e hora: em aberto.
+- Data e hora dos ensaios em UTC no formato ISO 8601, com sufixo Z. Guardar também o fuso da instalação para exibir a hora local. O horário do ensaio não substitui o sincronismo das amostras.
 
 **Regras invioláveis**
 
@@ -147,6 +147,8 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 | 01/01/2027 | Dependências MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause e ISC. Outras licenças dependem de análise individual. | Facilitar o reúso com rastreabilidade das licenças. |
 | 01/01/2027 | Limites de 400 linhas por arquivo e 60 por função no código próprio em Python e C/C++. | Manter as unidades pequenas e revisáveis. |
 | 01/01/2027 | Laboratório virtual em Python em paralelo à bancada, com Pytest e Unity para testes e GitHub Actions para verificação. | Comparar resultados com sinais conhecidos antes da validação física. |
+| 01/01/2027 | Registrar UTC em ISO 8601 e o fuso da instalação. | Comparar ensaios de locais diferentes e mostrar a hora local. |
+| 01/01/2027 | Mapear as máquinas e sincronizar vibração e pressão sonora na calibração industrial. | Distinguir fontes e justificar por ensaio onde manter acelerômetros permanentes. |
 
 **Custos de fabricação por equipamento**
 
@@ -217,6 +219,14 @@ A ordem abaixo é uma proposta: cada fatia é uma sessão de trabalho, e o plano
 A frente de [simulação](plano-simulacao.md) acompanha as fatias 1 a 4. Cada etapa exige autorização própria. Identificar resultados simulados nos relatórios. A aprovação física continua dependendo do ensaio no equipamento.
 
 As fatias 1 a 3 formam a primeira versão. A decisão de migrar do ESP32-S3 para um processador de áudio dedicado é tomada com os números da fatia 2.
+
+## Calibração industrial com várias máquinas
+
+1. No mapa virtual, identificar cada máquina, inclusive as externas à sala, e marcar sua posição em relação às paredes, aberturas e pontos de entrada do ruído. Usar a mesma origem e coordenadas em metros para microfones, acelerômetros, alto-falantes e pontos de verificação.
+2. Com o ANC desligado, medir simultaneamente vibração nos pontos de fixação e pressão sonora na sala. Registrar eixo, posição, regime de operação e referência temporal comum. Com poucos sensores, manter um ponto de referência fixo e comparar medições sucessivas apenas se o regime for repetível.
+3. Relacionar os tons da sala às vibrações por frequência, fase, coerência e variação com a rotação. Frequências iguais ou alta coerência isolada não provam a origem. Comparar regimes distintos quando disponíveis e autorizados. Marcar contribuições inseparáveis como indeterminadas.
+4. Calibrar separadamente a resposta de cada alto-falante em cada microfone. Verificar o resultado nos pontos de controle e em posições independentes do ajuste.
+5. Comparar o desempenho com e sem cada referência de vibração em regimes equivalentes. Manter acelerômetros permanentes somente onde o ensaio demonstrar necessidade. Registrar a evidência no relatório. A aprovação acústica usa os microfones e os critérios da sala industrial.
 
 ## Testes e protocolo de ensaio
 
@@ -290,6 +300,5 @@ Nada abaixo foi decidido, e nenhum agente deve preencher por conta própria.
 | Meta de redução na residência | Felipe | Plano da fatia 7 |
 | Confirmação da meta do carro (6 a 12 dB junto ao motorista) | Felipe | Plano da fatia 6 |
 | Onde o servidor roda e teto de custo mensal | Felipe | Plano da fatia 5 |
-| Fuso e formato de data e hora gravados | Felipe | Plano da fatia 1 |
 | Homologações e certificações exigidas para vender o equipamento | Felipe, com apoio especializado | Antes da primeira venda |
 | Responsável pelo tratamento de dados pessoais perante a LGPD | Felipe | Antes da fatia 5 |

@@ -9,7 +9,9 @@ A fonte de referência é a seção [Arquitetura e decisões](premissas.md#arqui
 - **Licenciamento.** Código próprio sob Apache-2.0. Dependências MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause e ISC aceitas. Avaliar individualmente outras licenças antes de incorporar código. Preservar as atribuições aplicáveis.
 - **Qualidade.** Limitar o código próprio a 400 linhas por arquivo e 60 por função. Conferir com testes que os limites exatos passam e que uma linha a mais reprova.
 - **Simulação.** Usar sinais sintéticos no computador para revelar erros de cálculo antes da compra ou integração do hardware. O ensaio acústico continua obrigatório.
+- **Horário.** Registrar o instante em UTC ISO 8601 e preservar o fuso da instalação para apresentação local.
+- **Calibração industrial.** Mapear fontes e receptores, relacionar vibrações ao som medido e justificar a permanência de acelerômetros por ensaios comparativos. O objetivo é controlar o ruído nos pontos de escuta.
 
 ## Próximas decisões
 
-Consultar a [lista em aberto](premissas.md#em-aberto). A próxima decisão para a fatia 1 é o formato de data, hora e fuso dos ensaios. Apresentar as opções em card antes de definir o formato.
+Consultar a [lista em aberto](premissas.md#em-aberto). Apresentar as dúvidas em cards de decisão.
