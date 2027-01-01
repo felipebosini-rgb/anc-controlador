@@ -1,0 +1,275 @@
+# Premissas do projeto de cancelamento ativo de ruído
+
+Atualizado em 01/01/2027.
+
+## Escopo
+
+O produto é um controlador de cancelamento ativo de ruído, vendido comercialmente, que reduz tons graves (40 a 200 Hz) no ar e mede o que ainda chega aos ouvintes. Este documento reúne o arquivo Premissas-ANC e as decisões tomadas por Felipe no briefing de 01/01/2027.
+
+**Ambientes atendidos**
+
+| Ambiente | O que é | Ordem |
+| --- | --- | --- |
+| Sala industrial | Sala que recebe ruído de maquinário, não a fábrica inteira | Primeiro produto |
+| Carro | Cabine de veículo; HB20 como referência de ensaio | Depois |
+| Residência | Quarto ou sala, para zumbidos graves e constantes | Depois |
+
+Os três ambientes usam o mesmo núcleo de software. Cada instalação tem seu próprio conjunto de sensores, canais de áudio, limites de atuação e calibração.
+
+**Usuários**
+
+- Técnico treinado: instala, posiciona sensores e alto-falantes, calibra e emite o relatório de antes e depois.
+- Cliente final: usa o ambiente tratado e consulta o resultado. Não calibra.
+- Equipe do fabricante: acompanha as instalações pelo servidor e distribui versões e configurações aprovadas.
+
+**Fluxos principais**
+
+1. Medir: registrar o ruído sem cancelamento e identificar os tons dominantes.
+2. Calibrar: medir a resposta de cada alto-falante em cada microfone e o atraso completo.
+3. Cancelar: emitir o antirruído, adaptar fase e amplitude e limitar a saída.
+4. Comprovar: comparar desligado e ligado em ensaios repetidos e gerar o relatório.
+5. Supervisionar: gravar indicadores no equipamento e sincronizar com o servidor quando houver rede.
+
+**Critério de sucesso na sala industrial**
+
+Nos tons escolhidos, a média dos pontos medidos na sala cai pelo menos 10 dB, e nenhum ponto medido piora mais de 3 dB. A meta vale para os tons selecionados, não para o nível global.
+
+No carro, a meta experimental do documento de origem é de 6 a 12 dB nos tons selecionados junto ao motorista, sem garantia nos demais assentos. A meta da residência está em aberto.
+
+**Fora do escopo do produto**
+
+- Manutenção preditiva e diagnóstico das máquinas. Vibração e rotação servem só como referência para o cancelamento.
+- Ruído agudo, de impacto ou imprevisível sem referência antecipada.
+- Proteção auditiva individual: o produto não substitui o protetor auricular.
+
+**Fora da primeira versão**
+
+Servidor, painel remoto, soma com música, carro e residência. A primeira versão é o instrumento de bancada que mede, grava no cartão e cancela um tom.
+
+## Requisitos não funcionais
+
+O requisito que decide o projeto é o atraso: para 10 dB de redução, o antirruído precisa chegar alinhado ao ruído com erro de fase de no máximo 18 graus, o que em 200 Hz equivale a 0,25 ms.
+
+| Requisito | Valor | Origem |
+| --- | --- | --- |
+| Faixa de atuação | 40 a 200 Hz | Premissas-ANC |
+| Erro de fase máximo para 10 dB | 18 graus (0,25 ms em 200 Hz; 1,25 ms em 40 Hz) | Cálculo a partir da meta |
+| Funcionamento sem internet | Controle e adaptação operam normalmente; supervisão grava no equipamento e sincroniza depois | Premissas-ANC |
+| Áudio na bancada | 48 kHz, 24 bits nominais, conversores com relógio comum | Premissas-ANC |
+| Canais do instrumento inicial | 4 microfones sincronizados, 2 saídas, entrada de rotação, até 2 acelerômetros triaxiais | Premissas-ANC |
+| Espectro na tela local | 5 a 10 atualizações por segundo | Premissas-ANC |
+| Resumos ao servidor | A cada 1 a 5 s; séries históricas a cada 1 a 10 s | Premissas-ANC |
+| Retenção de indicadores | 12 meses, inicialmente | Premissas-ANC |
+| Reenvio após queda de rede | Fila local, sem duplicar registros | Premissas-ANC |
+| Vários clientes | Um banco na nuvem, com isolamento por cliente | Decisão de 01/01/2027 |
+
+O orçamento de atraso total (entrada do microfone até a emissão acústica) e a variação máxima desse atraso serão fixados com a primeira medição da bancada. Até lá, ficam em aberto.
+
+A redução na sala inteira tem limite físico: só é possível nos tons mais graves, onde a sala tem poucos padrões de ressonância, ou com o alto-falante a menos de meia onda da entrada do ruído (cerca de 85 cm em 200 Hz).
+
+## Modelo de dados e regras invioláveis
+
+O dado central é o ensaio: uma medição com identificação completa, que nunca é apagada nem editada. Cada regra abaixo ganha uma trava no equipamento ou um teste automático; regra sem teste é tratada como defeito na revisão.
+
+**Registro mínimo por ensaio**
+
+| Grupo | Campos e unidades |
+| --- | --- |
+| Identificação | Data e hora, cliente, equipamento, perfil, versão do firmware, calibração, posição de cada sensor, canal, ANC ligado ou desligado |
+| Acústica | Frequência em Hz, espectro por canal, nível RMS e pico, fase relativa, coerência, residual e atenuação por banda, com a marca de medido ou estimado |
+| Controlador | Latência total, variação do atraso, carga de CPU, memória, saturação, falhas, ganho, tempo de convergência, amostras perdidas |
+| Sala industrial | RPM por eixo, número de pás, carga, frequência do inversor, posição dos receptores |
+| Carro | RPM, velocidade, marcha, piso, ocupação, janelas, climatização, volume musical, aceleração por eixo em m/s² |
+| Residência | Dimensões, materiais, móveis, aberturas, origem do ruído, posições de escuta, resposta impulsiva, reverberação por faixa |
+
+**Unidades**
+
+- Nível sonoro: dBFS e diferenças em dB enquanto o canal não estiver calibrado; dB SPL só depois da calibração.
+- Redução: ΔL = L desligado − L ligado, por banda e posição. De 78 para 63 dB, a redução é 15 dB. Valor negativo indica aumento.
+- Frequência em Hz, rotação em rpm, atraso em milissegundos, aceleração em m/s².
+- Fuso e formato de data e hora: em aberto.
+
+**Regras invioláveis**
+
+| Regra | Motivo | Como será conferida |
+| --- | --- | --- |
+| A saída de áudio sempre passa pelo limitador, e existe desligamento físico | Proteger pessoas e alto-falantes | Teste que força saturação e mede a saída; ensaio do desligamento |
+| Com instabilidade ou perda da referência, o canal é suspenso e volta à última configuração válida | Um filtro instável aumenta o ruído em vez de reduzir | Teste que corta a referência e injeta divergência |
+| O servidor nunca participa do cálculo do antirruído | O cancelamento não pode depender de rede | Teste de fronteira de código e ensaio com a rede desligada |
+| Alarmes e avisos sonoros continuam audíveis com o sistema ligado | Segurança no local | Etapa do protocolo de ensaio |
+| Áudio bruto não é gravado nem enviado por padrão | Privacidade de quem está no ambiente | Teste da configuração padrão e da autorização por ensaio |
+| Sem calibração, o nível aparece em dBFS, nunca em dB SPL | Não informar um número que não foi medido | Teste da exibição e da exportação |
+| Todo resultado diz se foi medido ou estimado, e a piora aparece tanto quanto a melhora | Cancelar em um ponto pode reforçar em outro | Teste do relatório com dado de piora |
+| O produto não é vendido nem descrito como substituto do protetor auricular | Exposição ocupacional é avaliada à parte | Sem trava automática: revisão dos textos de tela, relatório e venda |
+
+**Dado gravado**
+
+Mudança de formato de ensaio, perfil ou calibração sobe a versão e ganha conversão. Arquivo antigo continua abrindo. Registro reenviado não vale duas vezes.
+
+## Arquitetura e decisões
+
+O sistema tem quatro camadas, e só as duas primeiras, que rodam no equipamento, participam do cancelamento.
+
+| Camada | Responsabilidade | Se a rede cair |
+| --- | --- | --- |
+| Controle local | Ler sensores sincronizados, calcular o antirruído e limitar a saída | Opera normalmente |
+| Adaptação local | Medir o residual e ajustar fase e amplitude dentro dos limites validados | Continua com o perfil local |
+| Supervisão | Exibir espectros, registrar indicadores e comparar ensaios | Grava no equipamento e sincroniza depois |
+| Servidor | Consolidar históricos e distribuir configurações e versões aprovadas | Aguarda reconexão |
+
+**Equipamento**
+
+- Instrumento inicial com ESP32-S3, microSD e Wi-Fi, programado em C/C++ com ESP-IDF e FreeRTOS.
+- A tarefa de áudio é separada das tarefas de rede, registro e interface.
+- Referência x(n), saída de controle y(n) e residual e(n) são sincronizados; amostras perdidas e atrasos são registrados.
+- O controle começa tonal, sincronizado à rotação. A expansão para outras frequências usa o filtro adaptativo FxLMS, com a resposta medida entre cada alto-falante e cada microfone.
+- Se o ESP32-S3 perder amostras ou exceder o atraso disponível, o áudio migra para um processador de áudio dedicado. A sala inteira deve exigir mais canais do que o instrumento inicial oferece.
+
+**Servidor (proposta do documento de origem, para depois da primeira versão)**
+
+MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
+
+**Decisões registradas**
+
+| Data | Decisão | Motivo |
+| --- | --- | --- |
+| 01/01/2027 | Produto comercial para sala industrial, carro e residência | Definição de Felipe |
+| 01/01/2027 | Sala industrial é o primeiro produto depois da bancada | Máquina em rotação constante gera tom estável, e a sala tem energia e espaço |
+| 01/01/2027 | Na sala industrial, a promessa é redução na sala inteira | Escolha de Felipe, ciente do limite físico |
+| 01/01/2027 | Meta de 10 dB na média, com piora máxima de 3 dB em qualquer ponto | Escolha de Felipe |
+| 01/01/2027 | Técnico treinado instala e calibra | A posição de microfones e alto-falantes decide o resultado e muda a cada local |
+| 01/01/2027 | Primeira versão mede, grava e cancela um tom na bancada | Provar cedo a parte mais arriscada, que é o atraso |
+| 01/01/2027 | Banco único na nuvem, isolado por cliente | Menor custo de manutenção com muitos clientes |
+| 01/01/2027 | Equipe e regras de trabalho pela skill fable-coding | Definição de Felipe |
+| 01/01/2027 | Repositório felipebosini-rgb/anc-controlador, público | Escolha de Felipe, ciente de que código público pode ser lido e copiado |
+
+## Negativas
+
+Estas proibições valem para o produto e para quem desenvolve, e foram confirmadas por Felipe em 01/01/2027.
+
+**De negócio**
+
+- Ensaio gravado não se apaga nem se edita. Um erro se corrige anulando o ensaio, com registro.
+- Um cliente nunca vê dado de outro.
+- Não prometer redução do nível global, nem o mesmo resultado fora das posições medidas.
+- Não descrever o produto como substituto do protetor auricular.
+
+**Técnicas**
+
+- Limite de segurança não depende da tela. Quem impõe é o equipamento e o servidor.
+- Senha e chave nunca ficam no código.
+- Nada é alterado à mão em equipamento ou servidor em uso. Toda mudança passa por versão aprovada.
+- Nunca interligar diretamente as saídas de dois amplificadores.
+- O servidor não entra no caminho do áudio.
+
+**Para todo agente de IA que trabalhe no projeto**
+
+- Não alterar nem apagar teste para fazê-lo passar.
+- Não mexer fora da fatia combinada. Outra melhoria percebida vai listada no fim, sem executar.
+- Não inventar dado, API ou comportamento. Quando não souber, reportar o bloqueio.
+
+## Segurança e dados pessoais
+
+O único dado pessoal previsível é a voz captada pelos microfones, e por isso o áudio bruto fica desligado por padrão.
+
+- Gravação permanente e envio de áudio bruto: desativados por padrão. Exportação em WAV só em ensaio autorizado; indicadores saem em CSV.
+- Comunicação com o servidor: MQTT com TLS.
+- Isolamento entre clientes: dado novo começa fechado. Sem regra de acesso, ninguém vê. Um teste tenta ler e gravar o dado de outro cliente em toda rota e tem de ser recusado.
+- O repositório felipebosini-rgb/anc-controlador é público. Segredos, arquivos de cliente e dados pessoais nunca entram no Git, em PR nem em exemplo de teste. Varredura de segredos roda na CI.
+- Versões e configurações só chegam ao equipamento depois de aprovadas, e o equipamento consegue voltar à última configuração válida.
+- Registro de falha em campo leva versão e contexto, sem áudio e sem dado pessoal.
+
+## Plano de entrega em fatias
+
+A ordem abaixo é uma proposta: cada fatia é uma sessão de trabalho, e o plano detalhado de cada uma será apresentado para aprovação antes de qualquer código.
+
+| Fatia | Entrega | Pronto quando |
+| --- | --- | --- |
+| 0 | Repositório com as travas: formatador, lint com aviso virando erro, testes na CI, limite de tamanho, varredura de segredos | A CI falha quando uma trava é violada de propósito |
+| 1 | Medição na bancada: capturar os microfones sincronizados, gravar o ensaio no cartão e mostrar o espectro | Um tom gerado em frequência conhecida aparece no pico certo, o ensaio abre no computador e as amostras perdidas são contadas |
+| 2 | Atraso e resposta: medir o atraso completo, sua variação e a resposta de cada alto-falante em cada microfone | O atraso medido se repete entre ensaios e cabe no orçamento fixado nesta fatia |
+| 3 | Cancelar um tom na bancada, com limitador e suspensão do canal | Redução de pelo menos 10 dB no microfone de erro em três pares desligado e ligado; saturação e perda de referência testadas |
+| 4 | Sala industrial piloto, com vários pontos de medição | Média de 10 dB nos tons escolhidos e nenhum ponto com piora acima de 3 dB, em ensaios repetidos |
+| 5 | Servidor e painel: envio de resumos, histórico e isolamento por cliente | Queda de rede não duplica registro, e o teste de isolamento recusa o acesso cruzado |
+| 6 | Carro | Meta e critério definidos no plano da fatia |
+| 7 | Residência | Meta e critério definidos no plano da fatia |
+
+As fatias 1 a 3 formam a primeira versão. A decisão de migrar do ESP32-S3 para um processador de áudio dedicado é tomada com os números da fatia 2.
+
+## Testes e protocolo de ensaio
+
+Há dois tipos de prova: teste automático de software, que roda sem equipamento, e ensaio acústico, que só vale quando executado no equipamento. Ensaio não executado aparece como não executado, nunca como aprovado.
+
+**Testes automáticos**
+
+- As contas (espectro, ΔL, fase, coerência, filtro adaptativo) rodam no computador com sinais sintéticos de resposta conhecida.
+- Cada regra inviolável tem um teste, e em conta crítica uma linha é quebrada de propósito para confirmar que o teste acusa.
+- A regra de negócio não depende de tela, banco nem rede, e um teste acusa a dependência proibida.
+- Teste que falhou e depois passou sem correção é defeito até prova em contrário.
+
+**Protocolo de ensaio acústico**
+
+1. Calibrar: fixar posições e ganhos; medir ruído de fundo, resposta dos canais e atraso completo da entrada até a emissão acústica.
+2. Comparar: alternar ANC desligado e ligado em pelo menos três pares de medições de mesma duração, com fonte, carga e posição equivalentes.
+3. Quantificar: calcular ΔL por banda e posição; registrar mediana e variação das repetições.
+4. Verificar: medir nos pontos vizinhos com o perfil de controle fixo; simular queda de rede, falha de sensor e saturação; confirmar que alarmes e avisos permanecem audíveis.
+
+**Condições para avançar**
+
+Da bancada ao campo, só depois de redução repetível e operação segura demonstradas. Na indústria, a exposição ocupacional é avaliada separadamente.
+
+## Implantação e checklist de produção
+
+Nenhuma instalação em cliente acontece antes de todos os itens abaixo estarem cumpridos; os que ainda não se aplicam entram na fatia indicada.
+
+| Item | Fatia |
+| --- | --- |
+| Limitador, desligamento físico e supervisão do processador ensaiados | 3 |
+| Retorno à última configuração válida ensaiado, inclusive com dados gravados pela versão nova | 3 |
+| Relatório de antes e depois gerado pelo técnico em cada instalação | 4 |
+| Aumento máximo aceitável nos pontos vizinhos definido antes do ensaio (3 dB) e conferido | 4 |
+| Falha em campo registrada com versão e contexto, sem dado pessoal, com envio pelo técnico | 4 |
+| Versão nova publicada primeiro para poucos equipamentos | 5 |
+| Backup do servidor restaurado numa cópia, com data marcada e dados conferidos | 5 |
+| Teste de isolamento entre clientes passando em toda rota | 5 |
+| Orçamento de tempo e memória dos fluxos principais medido com volume realista | 2 para o equipamento, 5 para o servidor |
+
+Onde o servidor roda e quanto pode custar por mês estão em aberto.
+
+## Desenvolvimento com IA
+
+O trabalho segue a skill fable-coding: nada que mude arquivo, dependência, dado ou implantação acontece sem aprovação explícita de Felipe na conversa. As regras desta seção e da seção Negativas valem para qualquer assistente de IA usado no projeto, não só para os modelos da tabela.
+
+| Papel | Modelo | O que faz |
+| --- | --- | --- |
+| Diretor | Fable | Conduz o briefing e escreve o plano com Felipe |
+| Gerente | Opus | Escreve o contrato de cada tarefa |
+| Desenvolvedor | Haiku | Programa, sempre com contrato fechado |
+| Revisor | Opus, em agente separado | Critica todo plano e todo código; só lê |
+| Testador | Haiku | Roda a suíte completa depois da revisão |
+| Documentador | Haiku | Atualiza a documentação |
+
+- Todo contrato de tarefa cita este documento como leitura obrigatória.
+- Uma fatia por sessão, com o pronto quando definido antes de programar.
+- Aprovação para planejar não vale como aprovação para implementar.
+- Defeito corrigido deixa uma trava que o pegue sozinho na próxima vez.
+- Ao fim de cada sessão, as decisões tomadas e seus motivos são registradas aqui.
+- Depois de aprovado este documento, são criados no repositório o CLAUDE.md curto, o decisoes.md e o fatos-da-base.md.
+
+## Em aberto
+
+Nada abaixo foi decidido, e nenhum agente deve preencher por conta própria.
+
+| Questão | Quem decide | Quando precisa estar fechada |
+| --- | --- | --- |
+| Teto de custo do equipamento por instalação | Felipe | Antes da compra de alto-falantes e amplificação |
+| Licença do código, já que o repositório é público | Felipe | Fatia 0 |
+| Orçamento de atraso total e variação máxima | Felipe, com a medição da fatia 2 | Fim da fatia 2 |
+| Permanência no ESP32-S3 ou migração para processador de áudio dedicado | Felipe, com a medição da fatia 2 | Fim da fatia 2 |
+| Meta de redução na residência | Felipe | Plano da fatia 7 |
+| Confirmação da meta do carro (6 a 12 dB junto ao motorista) | Felipe | Plano da fatia 6 |
+| Onde o servidor roda e teto de custo mensal | Felipe | Plano da fatia 5 |
+| Fuso e formato de data e hora gravados | Felipe | Plano da fatia 1 |
+| Licenças de dependência aceitas e limite de tamanho de arquivo e função | Felipe | Fatia 0 |
+| Homologações e certificações exigidas para vender o equipamento | Felipe, com apoio especializado | Antes da primeira venda |
+| Responsável pelo tratamento de dados pessoais perante a LGPD | Felipe | Antes da fatia 5 |
