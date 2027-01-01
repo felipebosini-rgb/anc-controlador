@@ -30,9 +30,11 @@ void setUp(void) {}
 void tearDown(void) {}
 
 int main(void) {
-    volatile int index = 4;
-    volatile size_t capacity = 4;
-    volatile char *buffer = malloc(capacity);
+    const char *input = getenv("ANC_TEST_INDEX");
+    if (!input)
+        return 1;
+    long index = strtol(input, NULL, 10);
+    volatile char *buffer = malloc(4);
     if (!buffer)
         return 1;
     buffer[index] = 0;
@@ -80,6 +82,7 @@ int main(void) {
 )
 def test_pipeline_rejects(tmp_path, name, data, message):
     env = {**os.environ, "UNITY_DIR": str(Path(os.environ["UNITY_DIR"]).resolve())}
+    env["ANC_TEST_INDEX"] = "4"  # Exercise ASan with a runtime input after static checks.
     for key in ("GIT_DIR", "GIT_INDEX_FILE", "GIT_WORK_TREE"):
         env.pop(key, None)
     for item in ("tools", "tests/native", ".clang-format", "pyproject.toml"):
