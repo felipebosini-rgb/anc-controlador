@@ -24,6 +24,35 @@ def test_line_limits(tmp_path, suffix):
         assert bool(list(violations(path))) == (size > 60)
 
 
+ASAN_PROBE = """#include <stdlib.h>
+
+void setUp(void) {}
+void tearDown(void) {}
+
+int main(void) {
+    volatile int index = 4;
+    volatile size_t capacity = 4;
+    volatile char *buffer = malloc(capacity);
+    if (!buffer)
+        return 1;
+    buffer[index] = 0;
+    free((void *)buffer);
+    return 0;
+}
+"""
+
+UBSAN_PROBE = """#include <limits.h>
+
+void setUp(void) {}
+void tearDown(void) {}
+
+int main(void) {
+    volatile int sample = INT_MAX;
+    return sample + 1;
+}
+"""
+
+
 @pytest.mark.parametrize(
     ("name", "data", "message"),
     [
@@ -31,6 +60,15 @@ def test_line_limits(tmp_path, suffix):
         ("probe.py", "import sys\n", "F401"),
         ("probe.py", "# sample\n" * 401, "máximo 400"),
         ("probe.py", "def f():\n" + "    pass\n" * 60, "máximo 60"),
+        ("firmware/probe.cpp", "int x;\n", "Firmware próprio exige C11"),
+        ("probe.c", "int f(double n) { return n; }\n", "float-conversion"),
+        ("probe.c", "unsigned f(int n) { return n; }\n", "sign-conversion"),
+        ("probe.c", "double f(float x) { return x + 1.0; }\n", "double-promotion"),
+        ("probe.c", "int x;\nint f(int x) { return x; }\n", "shadow"),
+        ("probe.c", "int f();\n", "strict-prototypes"),
+        ("probe.c", "int f(void) { return *(int *)0; }\n", "analyzer-null-dereference"),
+        ("tests/native/test_bound.c", ASAN_PROBE, "AddressSanitizer: heap-buffer-overflow"),
+        ("tests/native/test_math.c", UBSAN_PROBE, "runtime error: signed integer overflow"),
         ("probe.c", "int  x;\n", "clang-format"),
         ("probe.c", "void f(void) { int unused; }\n", "unused-variable"),
         ("probe.cpp", "void f() { int unused; }\n", "unused-variable"),
@@ -52,6 +90,7 @@ def test_pipeline_rejects(tmp_path, name, data, message):
             shutil.copy(src, tmp_path)
     if data is None:
         data = (ROOT / "tests/native/test_host.c").read_text().replace("8, CHAR_BIT", "7, CHAR_BIT")
+    (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
     (tmp_path / name).write_text(data)
     for args in (["git", "init", "-q"], ["git", "add", "-f", "."]):
         subprocess.run(args, cwd=tmp_path, env=env, check=True)

@@ -119,7 +119,7 @@ O sistema tem quatro camadas, e só as duas primeiras, que rodam no equipamento,
 
 **Equipamento**
 
-- Instrumento inicial com ESP32-S3, microSD e Wi-Fi, programado em C/C++ com ESP-IDF e FreeRTOS.
+- Instrumento inicial com ESP32-S3, microSD e Wi-Fi, com firmware próprio em C11 usando ESP-IDF e FreeRTOS.
 - A tarefa de áudio é separada das tarefas de rede, registro e interface.
 - Referência x(n), saída de controle y(n) e residual e(n) são sincronizados; amostras perdidas e atrasos são registrados.
 - O controle começa tonal, sincronizado à rotação. A expansão para outras frequências usa o filtro adaptativo FxLMS, com a resposta medida entre cada alto-falante e cada microfone.
@@ -149,6 +149,7 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 | 01/01/2027 | Laboratório virtual em Python em paralelo à bancada, com Pytest e Unity para testes e GitHub Actions para verificação. | Comparar resultados com sinais conhecidos antes da validação física. |
 | 01/01/2027 | Registrar UTC em ISO 8601 e o fuso da instalação. | Comparar ensaios de locais diferentes e mostrar a hora local. |
 | 01/01/2027 | Mapear as máquinas e sincronizar vibração e pressão sonora na calibração industrial. | Distinguir fontes e justificar por ensaio onde manter acelerômetros permanentes. |
+| 01/01/2027 | Firmware próprio em C11. Análise estática, conversões numéricas estritas e testes com sanitizadores no computador. | Identificar falhas antes da bancada sem instrumentar a versão de produção. |
 
 **Custos de fabricação por equipamento**
 

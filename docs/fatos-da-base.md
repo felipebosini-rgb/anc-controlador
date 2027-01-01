@@ -32,3 +32,12 @@ O script confere as somas SHA-256 do Unity antes de compilá-lo. Ao abrir outro 
 - Contar linhas físicas, incluindo comentários e linhas vazias. Python usa a árvore sintática e inclui decoradores. C/C++ usa as funções reconhecidas pelo Lizard. Macros complexas podem exigir revisão manual.
 - Unity testa no computador a representação numérica necessária às amostras. Pytest cria repositórios descartáveis, introduz defeitos sintéticos e confirma a mensagem de cada rejeição sem tocar no índice do projeto.
 - O conjunto de ferramentas está em [requirements-dev.txt](../requirements-dev.txt). A política de licenças exige revisão antes de incluir dependências. Não há auditoria automática de licenças nesta etapa.
+
+## Checagens do firmware em C11
+
+O comando de verificação exige GCC com suporte a análise estática, libasan e libubsan. As verificações usam o computador. Os binários de teste não são enviados ao dispositivo.
+
+- O código próprio em `firmware/` e `components/` usa C11. O script recusa implementações com extensões .cpp, .cc e .cxx nesses diretórios. O suporte anterior ao G++ permanece para testes auxiliares externos a eles.
+- Cada unidade C passa pelo GCC com `-std=c11 -pedantic-errors -fanalyzer`. Avisos sobre perda de precisão, troca de sinal, promoção implícita para double, sombreamento e falta de protótipo interrompem a verificação. Antes de usar uma conversão explícita, conferir faixa e precisão.
+- Os testes nativos rodam separadamente com AddressSanitizer e UndefinedBehaviorSanitizer. Um acesso fora do buffer e um estouro de inteiro com sinal, em repositórios temporários, comprovam as duas rejeições.
+- Apenas código ligado aos testes e exercitado recebe verificação dinâmica. Ao criar módulos, vinculá-los aos testes correspondentes. Compilação para ESP32-S3, medições de tempo, DMA, concorrência e perdas de amostras continuam dependendo da bancada.

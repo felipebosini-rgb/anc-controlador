@@ -11,6 +11,7 @@ A fonte de referência é a seção [Arquitetura e decisões](premissas.md#arqui
 - **Simulação.** Usar sinais sintéticos no computador para revelar erros de cálculo antes da compra ou integração do hardware. O ensaio acústico continua obrigatório.
 - **Horário.** Registrar o instante em UTC ISO 8601 e preservar o fuso da instalação para apresentação local.
 - **Calibração industrial.** Mapear fontes e receptores, relacionar vibrações ao som medido e justificar a permanência de acelerômetros por ensaios comparativos. O objetivo é controlar o ruído nos pontos de escuta.
+- **Firmware em C11.** Manter a integração com ESP-IDF e ESP-DSP. Rejeitar arquivos de implementação C++ no firmware e nos componentes próprios. Revisar conversões numéricas e verificar erros de memória e de aritmética nos testes do computador. O simulador continua em Python.
 
 ## Próximas decisões
 
