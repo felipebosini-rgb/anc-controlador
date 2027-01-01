@@ -26,6 +26,10 @@ A fonte de referência é a seção [Arquitetura e decisões](premissas.md#arqui
 - **Percurso direto e eco.** Comparar o modelo sem reflexões com uma cópia atrasada por percurso. Ordenar os componentes estimados pela chegada distingue o direto mesmo quando o eco tem maior amplitude.
 - **Evidência.** O [ensaio A3](percursos-simulados.md) compara ganhos e atrasos injetados e estimados em um CSV identificado como simulado. O orçamento de atraso continua em aberto até a medição física.
 
+## Seleção de soluções abertas
+
+- **01/01/2027.** Priorizar soluções consolidadas com resultados positivos documentados por terceiros em uso comparável. A [avaliação prévia](premissas.md#avaliação-de-soluções-abertas) evita duplicar trabalho e explicita riscos técnicos antes de escolher uma dependência ou implementar uma alternativa própria.
+
 ## Próximas decisões
 
 Consultar a [lista em aberto](premissas.md#em-aberto). Apresentar as dúvidas em cards de decisão.

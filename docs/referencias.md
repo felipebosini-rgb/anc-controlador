@@ -16,6 +16,18 @@ Triagem inicial em 01/01/2027. Estes projetos são referências para avaliação
 | [Multichannel Virtual Sensing ANC](https://github.com/ShiDongyuan/Multichannel_Virtual_Sensing_ANC) | A confirmar | Estudar a estimativa em pontos sem sensores. |
 | [Noise Cancellation for Automobiles](https://github.com/RezzaMir/Noise-Cancellation-For-Automobiles) | MIT | Estudar ensaios automotivos para a fatia 6. |
 
+## Evidências de uso por terceiros
+
+Triagem de 01/01/2027. Os resultados abaixo são dos trabalhos citados. A equipe ainda não os reproduziu no ANC-Controlador.
+
+| Candidato | Evidência encontrada | Limite e próximo teste |
+| --- | --- | --- |
+| ESP-DSP | [Comparação de FFT no ESP32-S3](https://github.com/guido57/esp32s3_n16r8_espidf_espdsp_fft/blob/main/README.md). Para 4.096 pontos com entrada real em SRAM interna, o autor reportou 1,689 ms com ESP-DSP e 2,105 ms com Kiss FFT. | Resultado de uma operação isolada. Repetir no hardware escolhido com quatro canais e medir a variação do tempo sob carga. |
+| Pyroomacoustics | [Forum Acusticum 2025, seção 4](https://dael.euracoustics.org/confs/fa2025/data/articles/000565.pdf) usou a biblioteca para gerar respostas em uma sala reverberante e avaliar filtros adaptativos. [DAS/DAGA 2025](https://pub.dega-akustik.de/DAS-DAGA_2025/files/upload/paper/49.pdf) usou 50 mil cenários sintéticos sem reflexões em um estudo de sensoriamento virtual. | Evidência de uso em simulação. Comparar com respostas medidas na faixa de 40 a 200 Hz antes de dimensionar uma instalação. |
+| ANC-Implementation, adafilt e fxlms-anc | A busca pelos repositórios específicos não localizou relatos independentes suficientes de uso bem-sucedido em ANC comparável. | Candidatos a estudo em A4 e A5. Avaliar o módulo exato com sinais conhecidos, variação de fase e atraso. Separar a validação do algoritmo da validação do código. |
+
+As demais entradas seguem em triagem. Para cada nova avaliação, registrar no contrato a função, a versão consultada, os links de uso independente, as limitações, a licença, os resultados comparativos e o motivo da escolha. Seguir as [premissas de seleção](premissas.md#avaliação-de-soluções-abertas).
+
 ## Ferramentas da fatia 0
 
 As ferramentas de desenvolvimento ficam fora do produto embarcado. As versões estão em [requirements-dev.txt](../requirements-dev.txt) e no [fluxo de qualidade](../.github/workflows/quality.yml).

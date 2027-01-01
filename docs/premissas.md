@@ -289,6 +289,18 @@ Nenhuma instalação em cliente acontece antes de todos os itens abaixo estarem 
 
 Onde o servidor roda e quanto pode custar por mês estão em aberto.
 
+## Avaliação de soluções abertas
+
+Antes de programar cada funcionalidade, a equipe e qualquer assistente de IA devem pesquisar soluções abertas e consultar o [catálogo de referências](referencias.md). Priorizar projetos consolidados que tenham relatos independentes de uso bem-sucedido em condições comparáveis.
+
+1. Identificar as opções relevantes, ler o código dos módulos candidatos e verificar manutenção, testes, versões e problemas conhecidos. Registrar versão ou commit e links consultados.
+2. Procurar relatos de terceiros com método, plataforma, condições, resultados positivos e limitações. Procurar também falhas reportadas. Distinguir exemplos do autor, simulação, bancada e operação em campo. Popularidade e citações isoladas não demonstram eficácia.
+3. Conferir licença, atribuições, dependências e compatibilidade com a plataforma. Comparar precisão, atraso, variação do atraso, CPU e memória conforme a função. Marcar como pendente o que ainda não foi medido.
+4. No contrato da etapa, justificar a escolha entre reutilizar, adaptar ou desenvolver. Quando faltar evidência, apontar a lacuna e como testar a candidata antes de adotá-la. Se nenhuma atender, explicar a limitação concreta que justifica a implementação própria.
+5. Quando houver referência independente, comparar os resultados nas mesmas entradas e registrar critérios, diferenças e testes de regressão. O revisor confere as fontes e a reprodução dos resultados antes de aceitar a integração.
+
+A inclusão no catálogo não autoriza importar código ou instalar dependências. A aprovação de cada etapa e os ensaios físicos previstos continuam necessários.
+
 ## Desenvolvimento com IA
 
 O trabalho segue a skill fable-coding: nada que mude arquivo, dependência, dado ou implantação acontece sem aprovação explícita de Felipe na conversa. As regras desta seção e da seção Negativas valem para qualquer assistente de IA usado no projeto, não só para os modelos da tabela.
