@@ -150,6 +150,7 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 | 01/01/2027 | Registrar UTC em ISO 8601 e o fuso da instalação. | Comparar ensaios de locais diferentes e mostrar a hora local. |
 | 01/01/2027 | Mapear as máquinas e sincronizar vibração e pressão sonora na calibração industrial. | Distinguir fontes e justificar por ensaio onde manter acelerômetros permanentes. |
 | 01/01/2027 | Firmware próprio em C11. Análise estática, conversões numéricas estritas e testes com sanitizadores no computador. | Identificar falhas antes da bancada sem instrumentar a versão de produção. |
+| 01/01/2027 | ANC automotivo autônomo, com microfones e acelerômetros próprios. A integração de áudio é modular e independente da rede de dados do veículo. | Permitir o cancelamento sem depender de CAN, OBD-II, comunicação com a ECU ou protocolos proprietários da montadora. |
 
 **Custos de fabricação por equipamento**
 
@@ -227,6 +228,12 @@ A fatia 1 inclui a geração reproduzível de sinais sintéticos e a conferênci
 
 Na [demonstração](medicao-simulada.md), os índices de bloco preservam a posição na sequência. A análise usa um trecho contínuo para manter a relação temporal entre as amostras. O NumPy, sob BSD-3-Clause, fornece o gerador com semente, a FFT e o ajuste de fase. A captura permanece em C11. O teste no equipamento, a gravação no cartão e o espectro local seguem pendentes.
 
+
+## Autonomia do ANC automotivo
+
+Na fatia 6, identificar os tons e acompanhar suas variações com os sensores acústicos e vibracionais do controlador. O uso dos alto-falantes originais ou dedicados não deve exigir acesso à rede de dados do carro. RPM, velocidade e marcha servem como contexto de ensaio quando disponíveis. Identificar valores estimados e registrar como indisponível o dado ausente.
+
+Validar no veículo sem conexão à rede de dados. Verificar a partida do controlador, o rastreamento dos tons em rotação estável e durante acelerações, o cancelamento e a preservação dos avisos sonoros. Comparar o ANC desligado e ligado nas posições de escuta. A meta de atenuação será confirmada no plano da fatia 6.
 
 ## Calibração industrial com várias máquinas
 

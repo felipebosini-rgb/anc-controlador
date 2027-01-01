@@ -12,6 +12,7 @@ A fonte de referência é a seção [Arquitetura e decisões](premissas.md#arqui
 - **Horário.** Registrar o instante em UTC ISO 8601 e preservar o fuso da instalação para apresentação local.
 - **Calibração industrial.** Mapear fontes e receptores, relacionar vibrações ao som medido e justificar a permanência de acelerômetros por ensaios comparativos. O objetivo é controlar o ruído nos pontos de escuta.
 - **Firmware em C11.** Manter a integração com ESP-IDF e ESP-DSP. Rejeitar arquivos de implementação C++ no firmware e nos componentes próprios. Revisar conversões numéricas e verificar erros de memória e de aritmética nos testes do computador. O simulador continua em Python.
+- **Autonomia automotiva.** Usar microfones e acelerômetros próprios para reduzir a dependência de interfaces específicas de cada montadora. O ANC deve funcionar sem CAN, OBD-II ou comunicação com a ECU. A integração com o áudio é modular. Validar a [autonomia no veículo](premissas.md#autonomia-do-anc-automotivo) na fatia 6.
 
 ## Fatia 1 no computador
 
