@@ -11,7 +11,9 @@ Sala retangular de 8 × 5 × 3 m, amostragem de 48 kHz e tons de 60, 80, 100, 12
 | A1 | 1 | Gerar tom, harmônicas e ruído de fundo. Repetir a configuração com a mesma semente e comparar as amostras. |
 | A2 | 1 | Medir espectro, RMS e fase. Comparar uma senoide com a solução analítica e separar dBFS de dB SPL. |
 | A3 | 2 | [Recuperar ganho e atraso](percursos-simulados.md) dos oito percursos entre dois alto-falantes e quatro microfones, primeiro sem eco e depois com eco controlado. |
-| A4 | 3 | Ajustar um tom sincronizado. Medir atenuação e detectar reforço com a polaridade errada. |
+| A4 | 3 | [Controle tonal simulado](a4.md), comparação de janelas e suspensão por reforço. |
+| A4.1 | 3 | Sala virtual tridimensional com múltiplas reflexões. Avaliar Pyroomacoustics. |
+| A4.2 | 3 | Mapas de pressão sonora e comparação com referência modal independente. |
 | A5 | 3 | Avaliar FxLMS com erro de ganho, atraso e perda de referência. Conferir limitação e suspensão do canal. |
 | A6 | 4 | Combinar canais. Confirmar que a piora num ponto fica visível mesmo quando a média melhora. |
 | A7 | 4 | Comparar posições e número de emissores nas mesmas condições. Validar o perfil fixo nos pontos reservados. |

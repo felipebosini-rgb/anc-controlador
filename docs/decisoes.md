@@ -30,6 +30,15 @@ A fonte de referência é a seção [Arquitetura e decisões](premissas.md#arqui
 
 - **01/01/2027.** Priorizar soluções consolidadas com resultados positivos documentados por terceiros em uso comparável. A [avaliação prévia](premissas.md#avaliação-de-soluções-abertas) evita duplicar trabalho e explicita riscos técnicos antes de escolher uma dependência ou implementar uma alternativa própria.
 
+## A4 no computador
+
+Felipe aprovou a correção tonal com passo 0,5 para reduzir o erro progressivamente,
+suspensão ao primeiro reforço acima da tolerância numérica para conter divergência,
+percurso direto e eco para reaproveitar a A3 e [seis configurações](a4.md) de
+observação/atualização para comparar rapidez e precisão. A4.1 (sala virtual 3D)
+e A4.2 (mapas e validação modal) entram antes da A5 para separar o efeito da
+geometria do desempenho do controle. Cada uma terá contrato e autorização próprios.
+
 ## Próximas decisões
 
 Consultar a [lista em aberto](premissas.md#em-aberto). Apresentar as dúvidas em cards de decisão.
