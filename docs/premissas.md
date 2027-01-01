@@ -229,6 +229,12 @@ A fatia 1 inclui a geração reproduzível de sinais sintéticos e a conferênci
 Na [demonstração](medicao-simulada.md), os índices de bloco preservam a posição na sequência. A análise usa um trecho contínuo para manter a relação temporal entre as amostras. O NumPy, sob BSD-3-Clause, fornece o gerador com semente, a FFT e o ajuste de fase. A captura permanece em C11. O teste no equipamento, a gravação no cartão e o espectro local seguem pendentes.
 
 
+### Etapa A3 da fatia 2 no computador
+
+A [identificação de percursos simulados](percursos-simulados.md) usa uma sonda de banda larga a 48 kHz, com um alto-falante ativo por vez. Isso permite estimar a resposta de cada um dos oito percursos a partir da sonda conhecida e das gravações sincronizadas. A simulação aplica ganhos lineares e atrasos inteiros. Primeiro verifica o percurso direto, depois repete o ensaio com um eco controlado por percurso para conferir se a ordem de chegada identifica o direto mesmo quando o eco é mais forte.
+
+O CSV marca os resultados como simulados e separa os valores injetados dos estimados. A medição da latência e de sua variação no equipamento segue pendente. Os resultados da A3 não fixam o orçamento de atraso da fatia 2.
+
 ## Autonomia do ANC automotivo
 
 Na fatia 6, identificar os tons e acompanhar suas variações com os sensores acústicos e vibracionais do controlador. O uso dos alto-falantes originais ou dedicados não deve exigir acesso à rede de dados do carro. RPM, velocidade e marcha servem como contexto de ensaio quando disponíveis. Identificar valores estimados e registrar como indisponível o dado ausente.

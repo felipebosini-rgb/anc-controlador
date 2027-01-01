@@ -20,6 +20,12 @@ A fonte de referência é a seção [Arquitetura e decisões](premissas.md#arqui
 - **Captura e registro.** Quatro canais PCM24 a 48 kHz são lidos em C11 no computador. A sequência dos blocos permite contar perdas no início, no meio e no fim. Para preservar o intervalo entre quadros, o espectro usa o maior trecho contínuo.
 - **Identificação do ensaio.** O CSV de indicadores registra origem simulada, hora UTC ISO 8601 com Z e fuso IANA. A validação física continua pendente. Consulte a [demonstração reprodutível](medicao-simulada.md).
 
+## A3 no computador
+
+- **Identificação por alto-falante.** Emitir uma sonda de banda larga por vez e estimar os quatro percursos a partir dos sinais sincronizados. A emissão isolada permite atribuir cada resposta ao alto-falante ativo.
+- **Percurso direto e eco.** Comparar o modelo sem reflexões com uma cópia atrasada por percurso. Ordenar os componentes estimados pela chegada distingue o direto mesmo quando o eco tem maior amplitude.
+- **Evidência.** O [ensaio A3](percursos-simulados.md) compara ganhos e atrasos injetados e estimados em um CSV identificado como simulado. O orçamento de atraso continua em aberto até a medição física.
+
 ## Próximas decisões
 
 Consultar a [lista em aberto](premissas.md#em-aberto). Apresentar as dúvidas em cards de decisão.
