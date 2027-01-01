@@ -1,0 +1,27 @@
+name: Qualidade
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      UNITY_DIR: ${{ github.workspace }}/.cache/unity
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar ferramentas de desenvolvimento
+        run: python -m pip install -r requirements-dev.txt
+      - name: Obter Unity 2.6.1
+        run: |
+          mkdir -p "$UNITY_DIR"
+          for file in unity.c unity.h unity_internals.h; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/ThrowTheSwitch/Unity/v2.6.1/src/$file" -o "$UNITY_DIR/$file"
+          done
+      - name: Conferir fontes, executar testes e provar as travas
+        run: bash tools/check.sh

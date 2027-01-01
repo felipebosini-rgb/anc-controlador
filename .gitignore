@@ -1,0 +1,14 @@
+.venv/
+.cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+build/
+.env
+.env.*
+*.pem
+*.key
+*.wav
+*.WAV
+*.csv

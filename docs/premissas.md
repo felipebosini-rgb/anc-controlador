@@ -144,6 +144,9 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 | 01/01/2027 | Repositório felipebosini-rgb/anc-controlador, público | Escolha de Felipe, ciente de que código público pode ser lido e copiado |
 | 01/01/2027 | Código aberto sob a [Apache License 2.0](../LICENSE) | Licença escolhida por Felipe para o código do projeto. |
 | 01/01/2027 | Custos de fabricação por aplicação aprovados por Felipe | Na indústria, o desempenho orienta o dimensionamento. Nas demais aplicações, os tetos orientam a escolha dos componentes. |
+| 01/01/2027 | Dependências MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause e ISC. Outras licenças dependem de análise individual. | Facilitar o reúso com rastreabilidade das licenças. |
+| 01/01/2027 | Limites de 400 linhas por arquivo e 60 por função no código próprio em Python e C/C++. | Manter as unidades pequenas e revisáveis. |
+| 01/01/2027 | Laboratório virtual em Python em paralelo à bancada, com Pytest e Unity para testes e GitHub Actions para verificação. | Comparar resultados com sinais conhecidos antes da validação física. |
 
 **Custos de fabricação por equipamento**
 
@@ -211,6 +214,8 @@ A ordem abaixo é uma proposta: cada fatia é uma sessão de trabalho, e o plano
 | 6 | Carro | Meta e critério definidos no plano da fatia |
 | 7 | Residência | Meta e critério definidos no plano da fatia |
 
+A frente de [simulação](plano-simulacao.md) acompanha as fatias 1 a 4. Cada etapa exige autorização própria. Identificar resultados simulados nos relatórios. A aprovação física continua dependendo do ensaio no equipamento.
+
 As fatias 1 a 3 formam a primeira versão. A decisão de migrar do ESP32-S3 para um processador de áudio dedicado é tomada com os números da fatia 2.
 
 ## Testes e protocolo de ensaio
@@ -266,6 +271,7 @@ O trabalho segue a skill fable-coding: nada que mude arquivo, dependência, dado
 | Testador | Haiku | Roda a suíte completa depois da revisão |
 | Documentador | Haiku | Atualiza a documentação |
 
+- Dúvidas de projeto são apresentadas a Felipe em cards de decisão.
 - Todo contrato de tarefa cita este documento como leitura obrigatória.
 - Uma fatia por sessão, com o pronto quando definido antes de programar.
 - Aprovação para planejar não vale como aprovação para implementar.
@@ -285,6 +291,5 @@ Nada abaixo foi decidido, e nenhum agente deve preencher por conta própria.
 | Confirmação da meta do carro (6 a 12 dB junto ao motorista) | Felipe | Plano da fatia 6 |
 | Onde o servidor roda e teto de custo mensal | Felipe | Plano da fatia 5 |
 | Fuso e formato de data e hora gravados | Felipe | Plano da fatia 1 |
-| Licenças de dependência aceitas e limite de tamanho de arquivo e função | Felipe | Fatia 0 |
 | Homologações e certificações exigidas para vender o equipamento | Felipe, com apoio especializado | Antes da primeira venda |
 | Responsável pelo tratamento de dados pessoais perante a LGPD | Felipe | Antes da fatia 5 |
