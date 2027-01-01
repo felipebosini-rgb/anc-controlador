@@ -322,6 +322,15 @@ O trabalho segue a skill fable-coding: nada que mude arquivo, dependência, dado
 - Ao fim de cada sessão, as decisões tomadas e seus motivos são registradas aqui.
 - Depois de aprovado este documento, são criados no repositório o CLAUDE.md curto, o decisoes.md e o fatos-da-base.md.
 
+## A4 no computador
+
+Felipe aprovou a correção tonal com passo 0,5 para reduzir o erro progressivamente,
+suspensão ao primeiro reforço acima da tolerância numérica para conter divergência,
+percurso direto e eco para reaproveitar a A3 e [seis configurações](a4.md) de
+observação/atualização para comparar rapidez e precisão. A4.1 (sala virtual 3D)
+e A4.2 (mapas e validação modal) entram antes da A5 para separar o efeito da
+geometria do desempenho do controle. Cada uma terá contrato e autorização próprios.
+
 ## Em aberto
 
 Nada abaixo foi decidido, e nenhum agente deve preencher por conta própria.
