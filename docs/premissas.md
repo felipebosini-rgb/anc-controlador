@@ -1,6 +1,6 @@
 # Premissas do projeto de cancelamento ativo de ruído
 
-Atualizado em 01/01/2027.
+Premissas iniciais de 01/01/2027. As revisões aprovadas constam do histórico de decisões.
 
 ## Escopo
 
@@ -25,14 +25,16 @@ Os três ambientes usam o mesmo núcleo de software. Cada instalação tem seu p
 **Fluxos principais**
 
 1. Medir: registrar o ruído sem cancelamento e identificar os tons dominantes.
-2. Calibrar: medir a resposta de cada alto-falante em cada microfone e o atraso completo.
+2. Calibrar a resposta de cada alto-falante em cada microfone nos tons de atuação e medir o atraso completo. Priorizar a calibração diferencial complexa com a máquina em regime estável.
 3. Cancelar: emitir o antirruído, adaptar fase e amplitude e limitar a saída.
 4. Comprovar: comparar desligado e ligado em ensaios repetidos e gerar o relatório.
 5. Supervisionar: gravar indicadores no equipamento e sincronizar com o servidor quando houver rede.
 
 **Critério de sucesso na sala industrial**
 
-Nos tons escolhidos, a média dos pontos medidos na sala cai pelo menos 10 dB, e nenhum ponto medido piora mais de 3 dB. A meta vale para os tons selecionados, não para o nível global.
+Definir antes do ensaio os tons e pontos de verificação da sala. A faixa de interesse é de 40 a 200 Hz. A promessa comercial é restrita aos tons e pontos definidos de antemão e aprovados em ensaio físico naquela sala. O relatório identifica o que passou, o que falhou e o que ficou sem comprovação.
+
+Para cada tom, calcular a média de ΔL em dB entre os pontos predefinidos. Para aprovação, essa média deve ser de pelo menos 10 dB e nenhum desses pontos pode piorar mais de 3 dB, inclusive perto de nulos acústicos. Informar a incerteza da medição e, nos canais calibrados, os níveis absolutos com o ANC desligado e ligado. Uma leitura inconclusiva fica registrada sem aprovação.
 
 No carro, a meta experimental do documento de origem é de 6 a 12 dB nos tons selecionados junto ao motorista, sem garantia nos demais assentos. A meta da residência está em aberto.
 
@@ -48,14 +50,14 @@ Servidor, painel remoto, soma com música, carro e residência. A primeira vers�
 
 ## Requisitos não funcionais
 
-O requisito que decide o projeto é o atraso: para 10 dB de redução, o antirruído precisa chegar alinhado ao ruído com erro de fase de no máximo 18 graus, o que em 200 Hz equivale a 0,25 ms.
+O projeto distingue o atraso absoluto da cadeia de áudio, a variação desse atraso e o erro de fase residual depois do ajuste. Um atraso fixo entra na calibração de um tom com referência estável. A variação pode desfazer o alinhamento. O atraso absoluto ainda importa durante mudanças de rotação e transientes. Avaliar também o erro de amplitude. Por exemplo, com erro residual de fase de 18°, a redução teórica é de 10,09 dB com amplitudes iguais e de 9,04 dB se o antirruído estiver 1 dB acima do necessário.
 
 | Requisito | Valor | Origem |
 | --- | --- | --- |
 | Faixa de atuação | 40 a 200 Hz | Premissas-ANC |
-| Erro de fase máximo para 10 dB | 18 graus (0,25 ms em 200 Hz; 1,25 ms em 40 Hz) | Cálculo a partir da meta |
+| Erro de fase residual para 10 dB em um ponto, com amplitudes iguais | Aproximadamente 18° (0,25 ms a 200 Hz e 1,25 ms a 40 Hz, como erros temporais equivalentes) | Soma de dois fasores no tom |
 | Funcionamento sem internet | Controle e adaptação operam normalmente; supervisão grava no equipamento e sincroniza depois | Premissas-ANC |
-| Áudio na bancada | 48 kHz, 24 bits nominais, conversores com relógio comum | Premissas-ANC |
+| Áudio e rotação na bancada | Áudio de 48 kHz e 24 bits nominais. Conversores e registro da rotação referidos ao mesmo relógio | Premissas-ANC e revisão aprovada |
 | Canais do instrumento inicial | 4 microfones sincronizados, 2 saídas, entrada de rotação, até 2 acelerômetros triaxiais | Premissas-ANC |
 | Espectro na tela local | 5 a 10 atualizações por segundo | Premissas-ANC |
 | Resumos ao servidor | A cada 1 a 5 s; séries históricas a cada 1 a 10 s | Premissas-ANC |
@@ -65,7 +67,7 @@ O requisito que decide o projeto é o atraso: para 10 dB de redução, o antirru
 
 O orçamento de atraso total (entrada do microfone até a emissão acústica) e a variação máxima desse atraso serão fixados com a primeira medição da bancada. Até lá, ficam em aberto.
 
-A redução na sala inteira tem limite físico: só é possível nos tons mais graves, onde a sala tem poucos padrões de ressonância, ou com o alto-falante a menos de meia onda da entrada do ruído (cerca de 85 cm em 200 Hz).
+Para dois monopolos ideais em campo livre, com ajuste complexo que minimiza a potência acústica total irradiada, a fração de potência restante é 1 − (sen(kd)/(kd))², com distância d entre as fontes e k = 2π/λ. Uma redução de 10 dB corresponde a uma separação de aproximadamente 0,089 λ. A 343 m/s, isso equivale a cerca de 15,3 cm a 200 Hz e 76,3 cm a 40 Hz. Com separação de meia onda, a redução ótima da potência total é de 0 dB. Esse resultado integrado sobre todas as direções não garante redução em uma direção específica nem em uma sala. Reflexões, modos da sala e posições das fontes e dos receptores exigem verificação física.
 
 ## Modelo de dados e regras invioláveis
 
@@ -94,7 +96,8 @@ O dado central é o ensaio: uma medição com identificação completa, que nunc
 | Regra | Motivo | Como será conferida |
 | --- | --- | --- |
 | A saída de áudio sempre passa pelo limitador, e existe desligamento físico | Proteger pessoas e alto-falantes | Teste que força saturação e mede a saída; ensaio do desligamento |
-| Com instabilidade ou perda da referência, o canal é suspenso e volta à última configuração válida | Um filtro instável aumenta o ruído em vez de reduzir | Teste que corta a referência e injeta divergência |
+| Falha crítica, como instabilidade ou perda de referência, suspende a emissão imediatamente e restaura a última configuração válida, com a emissão suspensa até rearme | Conter a falha e evitar religamento automático | Teste que corta a referência, injeta divergência e confere a suspensão e a restauração |
+| Desempenho abaixo da meta exige revalidar o benefício nas condições atuais antes de suspender por desempenho | Preservar a redução que ainda existe e interromper a emissão quando o benefício deixa de ser confirmado | Teste com benefício abaixo da meta, operação degradada e perda de benefício |
 | O servidor nunca participa do cálculo do antirruído | O cancelamento não pode depender de rede | Teste de fronteira de código e ensaio com a rede desligada |
 | Alarmes e avisos sonoros continuam audíveis com o sistema ligado | Segurança no local | Etapa do protocolo de ensaio |
 | Áudio bruto não é gravado nem enviado por padrão | Privacidade de quem está no ambiente | Teste da configuração padrão e da autorização por ensaio |
@@ -121,9 +124,9 @@ O sistema tem quatro camadas, e só as duas primeiras, que rodam no equipamento,
 
 - Instrumento inicial com ESP32-S3, microSD e Wi-Fi, com firmware próprio em C11 usando ESP-IDF e FreeRTOS.
 - A tarefa de áudio é separada das tarefas de rede, registro e interface.
-- Referência x(n), saída de controle y(n) e residual e(n) são sincronizados; amostras perdidas e atrasos são registrados.
+- Referência x(n), saída de controle y(n) e residual e(n) são sincronizados. Desde a bancada, registrar a rotação com o mesmo relógio e registrar amostras perdidas e atrasos.
 - O controle começa tonal, sincronizado à rotação. A expansão para outras frequências usa o filtro adaptativo FxLMS, com a resposta medida entre cada alto-falante e cada microfone.
-- Se o ESP32-S3 perder amostras ou exceder o atraso disponível, o áudio migra para um processador de áudio dedicado. A sala inteira deve exigir mais canais do que o instrumento inicial oferece.
+- Se o ESP32-S3 perder amostras ou exceder o atraso disponível, o áudio migra para um processador de áudio dedicado. As posições aprovadas e o regime de operação orientam o dimensionamento dos canais na sala.
 
 **Servidor (proposta do documento de origem, para depois da primeira versão)**
 
@@ -135,8 +138,8 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 | --- | --- | --- |
 | 01/01/2027 | Produto comercial para sala industrial, carro e residência | Definição de Felipe |
 | 01/01/2027 | Sala industrial é o primeiro produto depois da bancada | Máquina em rotação constante gera tom estável, e a sala tem energia e espaço |
-| 01/01/2027 | Na sala industrial, a promessa é redução na sala inteira | Escolha de Felipe, ciente do limite físico |
-| 01/01/2027 | Meta de 10 dB na média, com piora máxima de 3 dB em qualquer ponto | Escolha de Felipe |
+| 01/01/2027 | A formulação inicial previa redução na sala inteira. A revisão aprovada limita a promessa ao que for comprovado em cada sala | Ver [a revisão aprovada](#revisão-aprovada) |
+| 01/01/2027 | Fixar meta de 10 dB na média e piora máxima de 3 dB. A revisão explicita a apuração por tom e pontos predefinidos | Escolha de Felipe |
 | 01/01/2027 | Técnico treinado instala e calibra | A posição de microfones e alto-falantes decide o resultado e muda a cada local |
 | 01/01/2027 | Primeira versão mede, grava e cancela um tom na bancada | Provar cedo a parte mais arriscada, que é o atraso |
 | 01/01/2027 | Banco único na nuvem, isolado por cliente | Menor custo de manutenção com muitos clientes |
@@ -152,7 +155,20 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 | 01/01/2027 | Firmware próprio em C11. Análise estática, conversões numéricas estritas e testes com sanitizadores no computador. | Identificar falhas antes da bancada sem instrumentar a versão de produção. |
 | 01/01/2027 | ANC automotivo autônomo, com microfones e acelerômetros próprios. A integração de áudio é modular e independente da rede de dados do veículo. | Permitir o cancelamento sem depender de CAN, OBD-II, comunicação com a ECU ou protocolos proprietários da montadora. |
 
-**Custos de fabricação por equipamento**
+### Revisão aprovada
+
+| Decisão | Motivo |
+| --- | --- |
+| **D1. Promessa por sala.** Restringir a oferta aos tons e pontos predefinidos e aprovados em ensaio físico naquela sala. Listar as falhas e os resultados sem comprovação | A resposta varia com a frequência e a posição, e a validade da promessa depende da sala ensaiada |
+| **D2. Aprovação por tom.** Exigir média de pelo menos 10 dB e piora de no máximo 3 dB em cada ponto predefinido, inclusive perto de nulos. Informar incerteza e níveis absolutos nos canais calibrados | A média pode ocultar reforços locais, e a leitura perto de um nulo precisa de contexto |
+| **D3. Proteção e operação degradada.** Revalidar o benefício atual antes da suspensão por desempenho insuficiente. Manter em estado degradado se ainda houver benefício abaixo da meta. Suspender se a revalidação mostrar que o controle não ajuda ou piora o som. Falha crítica suspende imediatamente e restaura a última configuração válida, com a emissão suspensa até rearme | Preservar o benefício confirmado sem retardar a resposta a falhas críticas |
+| **D4. Calibração tonal.** Priorizar a diferença complexa no tom entre medições com e sem emissão de calibração, com a máquina ligada e estável. Aguardar o assentamento após mudanças. Manter A3 para diagnóstico | A subtração dos fasores isola a contribuição do emissor se a máquina permanecer estável |
+| **D5. Rotação sincronizada.** Registrar rotação no relógio comum desde a bancada | Permitir correlacionar a fase da máquina com o áudio e acompanhar o tom |
+| **D6. Janelas de controle.** Usar 50/50 ms provisoriamente pela estabilidade, manter 20/5 ms para rapidez e 100/100 ms como referência. Preservar as seis configurações de regressão | Comparar o efeito da janela em condições iguais e adiar a seleção final até a bancada |
+| **D7. Ordem de execução.** Executar em quatro PRs separados. 1) Premissas. 2) Medição tonal, reverberação, tons vizinhos e limitador. 3) Proteção e revalidação. 4) Calibração diferencial tonal. Depois executar a bancada física e só então avançar para A5 | Obter evidência de medição, proteção e calibração no equipamento antes de ampliar o controle |
+| **D8. Simulações locais.** Preservar A4.1 e A4.2 localmente e usá-las nos ensaios como apoio à preparação e à interpretação. A base desta revisão ainda não inclui as duas etapas | Conservar a evidência de simulação e manter a aprovação condicionada ao ensaio físico |
+
+### Custos de fabricação por equipamento
 
 | Aplicação | Custo ideal | Teto aprovado |
 | --- | ---: | ---: |
@@ -165,7 +181,7 @@ MQTT com TLS, FastAPI, PostgreSQL com TimescaleDB e Grafana.
 
 O custo ideal é a meta de projeto. O teto é o limite de fabricação por unidade. A viabilidade de cada configuração ainda depende de cotação e ensaio.
 
-Na sala industrial, dimensionar os canais, o processamento e a amplificação para atender aos critérios de segurança e desempenho. Nos tons selecionados, exigir redução média de pelo menos 10 dB e piora máxima de 3 dB em qualquer ponto medido. Entre configurações que atendam aos critérios, buscar o menor custo sem comprometer a confiabilidade.
+Na sala industrial, dimensionar os canais, o processamento e a amplificação para atender aos critérios de segurança e desempenho. Aplicar como critério de desempenho os limites por tom e ponto definidos para a sala industrial. Entre configurações que atendam aos critérios, buscar o menor custo sem comprometer a confiabilidade.
 
 ## Negativas
 
@@ -175,7 +191,7 @@ Estas proibições valem para o produto e para quem desenvolve, e foram confirma
 
 - Ensaio gravado não se apaga nem se edita. Um erro se corrige anulando o ensaio, com registro.
 - Um cliente nunca vê dado de outro.
-- Não prometer redução do nível global, nem o mesmo resultado fora das posições medidas.
+- Não prometer redução do nível global nem extrapolar resultados para posições sem medição. A promessa da sala industrial se limita aos tons e pontos predefinidos e aprovados em ensaio físico naquela sala.
 - Não descrever o produto como substituto do protetor auricular.
 
 **Técnicas**
@@ -213,12 +229,14 @@ A ordem abaixo é uma proposta: cada fatia é uma sessão de trabalho, e o plano
 | 1 | Medição na bancada: capturar os microfones sincronizados, gravar o ensaio no cartão e mostrar o espectro | Um tom gerado em frequência conhecida aparece no pico certo, o ensaio abre no computador e as amostras perdidas são contadas |
 | 2 | Atraso e resposta: medir o atraso completo, sua variação e a resposta de cada alto-falante em cada microfone | O atraso medido se repete entre ensaios e cabe no orçamento fixado nesta fatia |
 | 3 | Cancelar um tom na bancada, com limitador e suspensão do canal | Redução de pelo menos 10 dB no microfone de erro em três pares desligado e ligado; saturação e perda de referência testadas |
-| 4 | Sala industrial piloto, com vários pontos de medição | Média de 10 dB nos tons escolhidos e nenhum ponto com piora acima de 3 dB, em ensaios repetidos |
+| 4 | Sala industrial piloto, com vários pontos de medição | Para cada tom predefinido, média de pelo menos 10 dB e piora de no máximo 3 dB em cada ponto predefinido, em ensaios físicos repetidos |
 | 5 | Servidor e painel: envio de resumos, histórico e isolamento por cliente | Queda de rede não duplica registro, e o teste de isolamento recusa o acesso cruzado |
 | 6 | Carro | Meta e critério definidos no plano da fatia |
 | 7 | Residência | Meta e critério definidos no plano da fatia |
 
 A frente de [simulação](plano-simulacao.md) acompanha as fatias 1 a 4. Cada etapa exige autorização própria. Identificar resultados simulados nos relatórios. A aprovação física continua dependendo do ensaio no equipamento.
+
+A sequência aprovada prevê quatro PRs corretivos na ordem indicada em D7. A execução da bancada física vem depois dos quatro PRs e antes da A5. A aprovação desta sequência estabelece o plano. A execução de cada etapa exige autorização própria e fica registrada separadamente.
 
 As fatias 1 a 3 formam a primeira versão. A decisão de migrar do ESP32-S3 para um processador de áudio dedicado é tomada com os números da fatia 2.
 
@@ -246,7 +264,7 @@ Validar no veículo sem conexão à rede de dados. Verificar a partida do contro
 1. No mapa virtual, identificar cada máquina, inclusive as externas à sala, e marcar sua posição em relação às paredes, aberturas e pontos de entrada do ruído. Usar a mesma origem e coordenadas em metros para microfones, acelerômetros, alto-falantes e pontos de verificação.
 2. Com o ANC desligado, medir simultaneamente vibração nos pontos de fixação e pressão sonora na sala. Registrar eixo, posição, regime de operação e referência temporal comum. Com poucos sensores, manter um ponto de referência fixo e comparar medições sucessivas apenas se o regime for repetível.
 3. Relacionar os tons da sala às vibrações por frequência, fase, coerência e variação com a rotação. Frequências iguais ou alta coerência isolada não provam a origem. Comparar regimes distintos quando disponíveis e autorizados. Marcar contribuições inseparáveis como indeterminadas.
-4. Calibrar separadamente a resposta de cada alto-falante em cada microfone. Verificar o resultado nos pontos de controle e em posições independentes do ajuste.
+4. Calibrar separadamente a resposta complexa de cada alto-falante em cada microfone no tom de interesse. Com a máquina ligada e estável, comparar a medição sem e com emissão de calibração usando a mesma referência de fase. Após cada mudança, aguardar a estabilização acústica. Para um comando conhecido U diferente de zero, estimar a resposta no tom por (E_com − E_sem)/U, usando os fasores medidos no microfone. Repetir a medição se o regime da máquina mudar. Manter a sonda de banda larga da A3 como diagnóstico. Verificar o resultado nos pontos de controle e em posições independentes do ajuste.
 5. Comparar o desempenho com e sem cada referência de vibração em regimes equivalentes. Manter acelerômetros permanentes somente onde o ensaio demonstrar necessidade. Registrar a evidência no relatório. A aprovação acústica usa os microfones e os critérios da sala industrial.
 
 ## Testes e protocolo de ensaio
@@ -264,7 +282,7 @@ Há dois tipos de prova: teste automático de software, que roda sem equipamento
 
 1. Calibrar: fixar posições e ganhos; medir ruído de fundo, resposta dos canais e atraso completo da entrada até a emissão acústica.
 2. Comparar: alternar ANC desligado e ligado em pelo menos três pares de medições de mesma duração, com fonte, carga e posição equivalentes.
-3. Quantificar: calcular ΔL por banda e posição; registrar mediana e variação das repetições.
+3. Quantificar ΔL por banda, tom e posição. Registrar a mediana e a variação das repetições, os níveis absolutos quando calibrados e a incerteza. Aplicar os critérios por tom e listar falhas e resultados inconclusivos.
 4. Verificar: medir nos pontos vizinhos com o perfil de controle fixo; simular queda de rede, falha de sensor e saturação; confirmar que alarmes e avisos permanecem audíveis.
 
 **Condições para avançar**
@@ -280,7 +298,7 @@ Nenhuma instalação em cliente acontece antes de todos os itens abaixo estarem 
 | Limitador, desligamento físico e supervisão do processador ensaiados | 3 |
 | Retorno à última configuração válida ensaiado, inclusive com dados gravados pela versão nova | 3 |
 | Relatório de antes e depois gerado pelo técnico em cada instalação | 4 |
-| Aumento máximo aceitável nos pontos vizinhos definido antes do ensaio (3 dB) e conferido | 4 |
+| Limite de piora de 3 dB conferido por tom em cada ponto predefinido, inclusive nos pontos vizinhos e perto de nulos | 4 |
 | Falha em campo registrada com versão e contexto, sem dado pessoal, com envio pelo técnico | 4 |
 | Versão nova publicada primeiro para poucos equipamentos | 5 |
 | Backup do servidor restaurado numa cópia, com data marcada e dados conferidos | 5 |
@@ -324,12 +342,9 @@ O trabalho segue a skill fable-coding: nada que mude arquivo, dependência, dado
 
 ## A4 no computador
 
-Felipe aprovou a correção tonal com passo 0,5 para reduzir o erro progressivamente,
-suspensão ao primeiro reforço acima da tolerância numérica para conter divergência,
-percurso direto e eco para reaproveitar a A3 e [seis configurações](a4.md) de
-observação/atualização para comparar rapidez e precisão. A4.1 (sala virtual 3D)
-e A4.2 (mapas e validação modal) entram antes da A5 para separar o efeito da
-geometria do desempenho do controle. Cada uma terá contrato e autorização próprios.
+A [A4 simulada](a4.md) usou correção tonal de passo 0,5, percurso direto e eco da A3 e suspensão ao primeiro reforço acima da tolerância numérica. A revisão aprovada em D3 estabelece a política a implementar antes da bancada. Entre as seis janelas de observação/atualização das regressões, 50/50 ms é a escolha provisória por estabilidade, 20/5 ms fica para a comparação de rapidez e 100/100 ms serve de referência.
+
+A4.1 (sala virtual 3D) e A4.2 (mapas e validação modal) foram executadas localmente, seguem fora da branch `main` e ficam preservadas para apoiar os ensaios. A bancada física permanece pendente.
 
 ## Em aberto
 

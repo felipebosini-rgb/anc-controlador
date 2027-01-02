@@ -32,12 +32,22 @@ A fonte de referência é a seção [Arquitetura e decisões](premissas.md#arqui
 
 ## A4 no computador
 
-Felipe aprovou a correção tonal com passo 0,5 para reduzir o erro progressivamente,
-suspensão ao primeiro reforço acima da tolerância numérica para conter divergência,
-percurso direto e eco para reaproveitar a A3 e [seis configurações](a4.md) de
-observação/atualização para comparar rapidez e precisão. A4.1 (sala virtual 3D)
-e A4.2 (mapas e validação modal) entram antes da A5 para separar o efeito da
-geometria do desempenho do controle. Cada uma terá contrato e autorização próprios.
+A [A4 no computador](a4.md) registrou a correção tonal de passo 0,5, percursos
+direto e com eco da A3, suspensão simulada ao primeiro reforço e seis configurações
+de janela. D3 e D6 orientam os próximos ensaios.
+
+## Revisão aprovada
+
+Consultar os [critérios e motivos nas premissas](premissas.md#revisão-aprovada).
+
+- **D1. Alcance comercial.** Oferecer redução somente nos tons e pontos definidos antes do ensaio físico e aprovados naquela sala. Relatar também as falhas e os casos inconclusivos.
+- **D2. Aprovação por tom.** Exigir redução média de pelo menos 10 dB e piora máxima de 3 dB por ponto, inclusive perto de nulos. Informar a incerteza e, após calibração, os níveis absolutos.
+- **D3. Proteção.** Revalidar o benefício atual quando a redução for insuficiente. Manter a operação degradada se ainda houver benefício e suspender se ele desaparecer. Em falha crítica, suspender imediatamente e restaurar a configuração válida sem religar a saída.
+- **D4. Calibração.** Medir a diferença complexa no tom com a máquina ligada e estável, após acomodação acústica. Manter a sonda da A3 para diagnóstico.
+- **D5. Rotação.** Registrar rotação e áudio no mesmo relógio desde a bancada para acompanhar a fase da máquina.
+- **D6. Janelas.** Priorizar provisoriamente 50/50 ms pela estabilidade. Manter 20/5 ms para rapidez, 100/100 ms como referência e as seis configurações nos testes de regressão.
+- **D7. Sequência.** Após os quatro PRs corretivos, testar no equipamento antes de iniciar a A5. Cada etapa exige autorização própria.
+- **D8. Salas virtuais.** Preservar A4.1 e A4.2 e usá-las nos ensaios corretivos. As simulações locais ainda não fazem parte da base desta revisão.
 
 ## Próximas decisões
 
